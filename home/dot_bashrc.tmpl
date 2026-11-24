@@ -110,7 +110,7 @@ alias ctl="systemctl"
 help() {
   {
     if [[ "$1" == "-c" ]]; then
-      shift; "$@" --help; return
+      shift; "$@" --help 2>&1; return
     fi
 
     if [[ "$(type -t "$@" 2>/dev/null)" == "alias" ]] &>/dev/null; then
@@ -122,7 +122,7 @@ help() {
       echo -ne "Alias definition:\n  "
       alias "${name}"
 
-      shift; echo; "${alias_cmd[@]}" "$@" --help 2>/dev/null
+      shift; echo; "${alias_cmd[@]}" "$@" --help 2>&1
       return
     fi
 
@@ -130,7 +130,7 @@ help() {
       command help "$@"; return
     fi
 
-    "$@" --help 2>/dev/null
+    "$@" --help 2>&1
   } | exec #{{ $bat }} -pl help
 }
 
