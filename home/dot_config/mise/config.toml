@@ -2,7 +2,12 @@
 experimental = true
 auto_update = true
 
+[tool_alias]
+pgcli = "pipx:pgcli"
+argcomplete = "pipx:argcomplete"
+
 [tools]
+argcomplete = "latest"
 aws = { version = "latest", symlink_bins = "true" }
 azure = { version = "latest", uvx_args = "--with pip --with MarkupSafe==2.0.1 --python 3.14" }
 azure-kubelogin = "latest"
@@ -22,21 +27,17 @@ kubectl = "latest"
 kubie = "latest"
 lazygit = "latest"
 lazydocker = "latest"
+micro = "latest"
+node = "lts"
+opencode = "latest"
+pgcli = { version = "latest", uvx_args = "--with psycopg[binary]" }
 rg = "latest"
 tealdeer = "latest"
+terraform = "latest"
 usage = "latest"
 uv = "latest"
 yazi = "latest"
 yq = "latest"
-"pipx:argcomplete" = "latest"
-"pipx:pgcli" = { version = "latest", uvx_args = "--with psycopg[binary]" }
-
-[tools."github:micro-editor/micro"]
-version = "latest"
-
-[tools."github:micro-editor/micro".platforms]
-linux-x64 = { asset_pattern  = "micro-*-linux64.tar.gz" }
-windows-x64 = { asset_pattern  = "micro-*-win64.zip" }
 
 [env]
 KUBECONFIG = { value = "/mnt/c/Users/{{ exec(command='whoami.exe || whoami') | split(pat='\\\\') | last }}/.kube/config", tools = true }
@@ -51,13 +52,14 @@ postinstall = '''
 
   mise completion bash > "$bashcompdir/mise"
 
+  # No completions for argcomplete
   echo "complete -C \"$(dirname "$(mise which aws)")/aws_completer\" aws" > "$bashcompdir/aws"
   cp "$(dirname "$(mise which az)")/az.completion.sh" "$bashcompdir/az"
   kubelogin completion bash > "$bashcompdir/kubelogin"
   bat --completion bash > "$bashcompdir/bat"
   bun completions > "$bashcompdir/bun"
-  cat <<-EOF >> "$bashcompdir/bunx"
-  #!/hint/bash
+  cat <<-EOF > "$bashcompdir/bunx"
+	#!/hint/bash
 	# make bunx complete like "bun x" by sourcing bun's completion
 	# and reusing _bun_completions with "x" inserted as the subcommand
 	source "$bashcompdir/bun"
@@ -86,16 +88,21 @@ postinstall = '''
   curl -fSsL "https://github.com/kubie-org/kubie/raw/v$(mise_pkg_version kubie)/completion/kubie.bash" -o "$bashcompdir/kubie"
   lazygit completion bash > "$bashcompdir/lazygit"
   # No completions for lazydocker
+  node --completion-bash >> "$bashcompdir/node"
+  opencode --completions bash > "$bashcompdir/opencode"
+  _PGCLI_COMPLETE=bash_source pgcli > "$bashcompdir/pgcli"
   rg --generate complete-bash > "$bashcompdir/rg"
   curl -fSsL "https://github.com/tealdeer-rs/tealdeer/releases/download/v$(mise_pkg_version tealdeer)/completions_bash" -o "$bashcompdir/tealdeer"
+  cat <<-EOF > "$bashcompdir/terraform"
+	#!/hint/bash
+	complete -C $(mise which terraform) terraform
+	EOF
   # No completions for usage
   uv generate-shell-completion bash > "$bashcompdir/uv"
   uvx --generate-shell-completion bash > "$bashcompdir/uvx"
   cp "$(mise where yazi)"/yazi-*/completions/ya.bash "$bashcompdir/ya"
   cp "$(mise where yazi)"/yazi-*/completions/yazi.bash "$bashcompdir/yazi"
   yq completion bash > "$bashcompdir/yq"
-  # No completions for argcomplete
-  _PGCLI_COMPLETE=bash_source pgcli > "$bashcompdir/pgcli"
 
   complete -F _minimal micro > "$bashcompdir/micro"
 
