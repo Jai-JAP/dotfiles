@@ -2,7 +2,12 @@
 # shellcheck enable=require-variable-braces
 # chezmoi:template:left-delimiter="#{{" right-delimiter=}}
 
-[[ $- != *i* ]] && return
+if [[ -r ~/.bash_tweaks ]]; then
+  # shellcheck disable=SC1090
+  . ~/.bash_tweaks
+fi
+
+[[ $- != *i* || ! -t 0 || ! -t 1 ]] && return
 
 case ${TERM} in
   Eterm* | alacritty* | aterm* | foot* | gnome* | konsole* | kterm* | putty* | rxvt* | tmux* | xterm*)
@@ -68,11 +73,6 @@ alias() {
     fi
   done
 }
-
-if [[ -r ~/.bash_tweaks ]]; then
-  # shellcheck disable=SC1090
-  . ~/.bash_tweaks
-fi
 
 HISTCONTROL=ignoreboth
 

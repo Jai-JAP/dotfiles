@@ -86,7 +86,7 @@ postinstall = '''
   kubectl completion bash | sed "/^[[:space:]]*complete /s/\<kubectl\>/kubecolor/g" > "$bashcompdir/kubecolor"
   kubectl completion bash > "$bashcompdir/kubectl"
   curl -fSsL "https://github.com/kubie-org/kubie/raw/v$(mise_pkg_version kubie)/completion/kubie.bash" -o "$bashcompdir/kubie"
-  lazygit completion bash > "$bashcompdir/lazygit"
+  lazygit completion bash | sed 's/git-arg/status branch log stash/g' > "$bashcompdir/lazygit"
   # No completions for lazydocker
   node --completion-bash >> "$bashcompdir/node"
   opencode --completions bash > "$bashcompdir/opencode"
