@@ -38,7 +38,7 @@
 
 #{{- $allPackages := list -}}
 #{{- $allPackages = concat $allPackages $packages.common -}}
-#{{- if and (eq .deviceConfig.installType "desktop") (hasKey $packages.desktop) -}}
+#{{- if and (eq .deviceConfig.installType "desktop") (hasKey $packages "desktop") -}}
 #{{-   $allPackages = concat $allPackages $packages.desktop -}}
 
 #{{-   if and (eq .deviceConfig.gpu "intel") (hasKey $packages "intel") -}}

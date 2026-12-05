@@ -64,6 +64,9 @@ wsl:
 gnome:
   - gnome-desktop
   - gnome-extensions-cli
+  - gnome-extensions-app
+  - gnome-online-accounts-googledrive
+  - gvfs-googledrive
   - adw-gtk-theme
   - papirus-icon-theme
   - bibata-cursor-theme

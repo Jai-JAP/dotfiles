@@ -1,5 +1,5 @@
 compress="zstd"
-add_drivers+=" plymouth "
+add_dracutmodules+=" plymouth "
 
 {{- if eq .deviceConfig.gpu "nvidia" }}
 force_drivers+=" nvidia nvidia_modeset nvidia_uvm nvidia_drm "
